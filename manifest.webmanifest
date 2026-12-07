@@ -1,0 +1,15 @@
+{
+  "name": "Iron Protocol",
+  "short_name": "Iron",
+  "description": "Omkar's training and fat-loss tracker. Works offline; data stays on this device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EDE3CC",
+  "theme_color": "#14110F",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
