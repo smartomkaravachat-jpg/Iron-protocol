@@ -293,7 +293,8 @@ var SCORE = [
 var HIIT = {id:'hiit',name:'HIIT finisher',type:'check',text:'Treadmill: 30 sec fast at incline, 90 sec easy. 6 rounds.'};
 function X(id,name,sets,reps,o){ o=o||{}; return {id:id,name:name,sets:sets,reps:reps,rest:o.ss?0:(o.rest||(sets>=4||o.heavy?120:75)),note:o.note||'',bw:!!o.bw,ss:!!o.ss}; }
 
-var PLAN = {
+/* Old plan, kept so days before 14 Dec still show what you logged. */
+var PLAN0 = {
   1:{name:'Shoulders + Legs A',focus:'Shoulders first while you are fresh. The squat rack is free on Monday.',ex:[
     X('ohp','Standing overhead press',3,'6-8',{heavy:1,note:'Your top priority, so it goes first. Press from the squat rack, glutes tight, no leaning back.'}),
     X('lat','Lateral raise',4,'12-15',{ss:1,note:'Superset: go straight into the rear delt fly, then rest. The 4th set is alone: rest 60 sec after it. Lead with the elbows, 3 sec down.'}),
@@ -343,6 +344,121 @@ var PLAN = {
     HIIT]},
   0:{name:'Rest Day',focus:'Recover, weigh in, prep the week',rest:1,ex:[]}
 };
+/* Block 1: 14 Dec to 3 Jan. Built for your weak points: side delts and lats for width, upper chest to lift the chest line, rear delts to pull the shoulders back, and every head of the arm. About 22 working sets, 60 minutes. */
+var PLAN = {
+  1:{name:'Shoulders + Legs A',focus:'Side-delt width first, then quads. About 60 min.',ex:[
+    X('ohp','Standing overhead press',3,'6-8',{heavy:1,note:'Main strength lift. Glutes tight, bar over mid-foot, no leaning back.'}),
+    X('lat2','Cable lateral raise, one arm',3,'12-15',{ss:1,note:'Side delt, the stretched part. Cable behind you, lead with the elbow, 3 sec down. Superset: go straight into the reverse pec deck.'}),
+    X('rear','Reverse pec deck',3,'15',{rest:60,note:'Rear delt. Thumbs down, arms long, squeeze 1 sec.'}),
+    X('latd','DB lateral raise, drop set',2,'12 + drop',{rest:45,note:'Side delt, top half. Do 12, drop the weight 30 to 40%, go to failure with clean form.'}),
+    X('squat','Barbell squat',3,'6-8',{heavy:1,note:'Quads and glutes. Same depth every rep. Film a side view once a week.'}),
+    X('legext','Leg extension',3,'12-15',{ss:1,note:'Quads, teardrop. Pause 1 sec at the top. Superset: go straight into the lying leg curl.'}),
+    X('lcurl','Lying leg curl',3,'10-12',{rest:60,note:'Hamstrings. Hips pressed down, 3 sec on the way down.'}),
+    X('calf2','Standing calf raise',3,'12-15',{rest:45,note:'Full stretch at the bottom, 2 sec pause.'})]},
+  2:{name:'Chest + Back A',focus:'Upper chest and lat width. About 60 min.',ex:[
+    X('incbb','Incline barbell press',3,'6-8',{rest:75,note:'Upper chest, the shelf that makes the lower chest look tight. Bench at 30 degrees. Paired with pull-ups: press, rest 75 sec, pull-ups, rest 75 sec.'}),
+    X('pull','Pull-ups',3,'6-8',{bw:1,rest:75,note:'Lat width. Log added kg, or 0 for bodyweight; use assistance if needed. Chest to the bar.'}),
+    X('flatdb','Flat DB press',3,'8-10',{rest:60,note:'Mid chest. Paired with the T-bar row, 60 sec between.'}),
+    X('tbar','Chest-supported T-bar row',3,'8-10',{rest:60,note:'Mid back thickness with no lower-back strain. Pull to the lower ribs.'}),
+    X('lhfly','Low-to-high cable fly',3,'12-15',{ss:1,note:'Upper chest. Hands from hip height up to chin height, squeeze 1 sec. Superset: go straight into the straight-arm pulldown.'}),
+    X('sapd','Straight-arm cable pulldown',3,'12-15',{rest:60,note:'Lower lats, the bottom of the V. Arms almost straight, sweep to the thighs.'}),
+    X('face','Face pulls',2,'15',{rest:45,note:'Rear delts and upper back. Pulls your shoulders back so the chest sits higher.'})]},
+  3:{name:'Biceps + Triceps A',focus:'Stretch-focused arm work, side delts, abs, then HIIT',ex:[
+    X('cgbp','Close-grip bench press',3,'6-8',{rest:60,note:'Triceps, all three heads, heavy. Paired with EZ-bar curls: press, rest 60 sec, curl, rest 60 sec.'}),
+    X('ezcurl','EZ-bar curl',3,'8-10',{rest:60,note:'Biceps, overall size. No swinging, 1 sec squeeze.'}),
+    X('incurl','Incline DB curl',3,'10-12',{ss:1,note:'Biceps long head, the peak. Bench at 45 degrees, arms hang back. Superset: go straight into the overhead extension.'}),
+    X('ohtri','Overhead cable extension',3,'10-12',{rest:60,note:'Triceps long head, most of the arm\'s size. Deep stretch behind the head.'}),
+    X('ropeham','Rope hammer curl',2,'12-15',{ss:1,note:'Brachialis and forearm, makes the arm look thick from the front. Superset: go straight into the bar pushdown.'}),
+    X('barpd','Straight-bar pushdown',2,'12-15',{rest:45,note:'Triceps lateral head, the horseshoe. Elbows pinned.'}),
+    X('lat5','Lateral raise',3,'15-20',{rest:45,note:'Side-delt finisher. Light, strict, constant tension.'}),
+    X('cabcr','Cable crunch',3,'12-15',{rest:45,note:'Upper abs. Round the spine, ribs to hips, heavy enough that 15 is hard.'}),
+    HIIT]},
+  4:{name:'Shoulders + Legs B',focus:'Side and rear delts, then hamstrings and glutes. About 60 min.',ex:[
+    X('sdp2','Seated DB shoulder press',3,'8-10',{heavy:1,note:'Front and side delts. Stop just short of lockout to keep tension.'}),
+    X('dblat','Seated DB lateral raise',3,'12-15',{ss:1,note:'Side delt. Seated so you cannot swing. Superset: go straight into the cable rear delt fly.'}),
+    X('crear','Cable rear delt fly',3,'15',{rest:60,note:'Rear delt. Cross the cables, arms long, pull wide.'}),
+    X('yraise','Cable Y-raise',2,'15',{rest:45,note:'Side and rear delts plus lower traps. Low cable, raise into a Y above the head.'}),
+    X('rdl','Romanian deadlift',3,'8-10',{rest:90,note:'Hamstrings and glutes. Push the hips back, bar close, flat back.'}),
+    X('hack','Leg press or hack squat',3,'10-12',{rest:90,note:'Quads. Full range, knees track over the toes.'}),
+    X('lcurl2','Seated leg curl',3,'12',{ss:1,note:'Hamstrings in the stretched position. Superset: go straight into hanging leg raises.'}),
+    X('hlr','Hanging leg raise',3,'12',{bw:1,rest:60,note:'Lower abs. Curl the hips up, no swinging. Log 0 kg.'})]},
+  5:{name:'Chest + Back B',focus:'Chest shape and back thickness. About 60 min.',ex:[
+    X('bench','Bench press',3,'6-8',{rest:75,note:'Main chest strength lift. Paired with close-grip pulldowns: press, rest 75 sec, pulldown, rest 75 sec.'}),
+    X('cglpd','Close-grip lat pulldown',3,'8-10',{rest:75,note:'Lats, full stretch at the top. Neutral grip, pull to the upper chest.'}),
+    X('incdb','Incline DB press',3,'8-10',{rest:60,note:'Upper chest again. Paired with single-arm rows, 60 sec between.'}),
+    X('sarow','Single-arm DB row',3,'10-12',{rest:60,note:'Lat thickness. Pull the elbow to the hip.'}),
+    X('pec','Pec deck',2,'12-15',{ss:1,note:'Inner chest line. Squeeze 1 sec. Superset: go straight into the wide cable row.'}),
+    X('wcrow','Wide-grip seated cable row',3,'12',{rest:60,note:'Upper back and rear delts. Elbows out, pull to the chest.'}),
+    X('dip','Dips',2,'max',{bw:1,rest:75,note:'Lower chest outline. Lean forward. Log added kg, or 0.'})]},
+  6:{name:'Biceps + Triceps B',focus:'Peak and horseshoe work, side delts, abs, then HIIT',ex:[
+    X('skull','EZ skull crushers',3,'8-10',{rest:60,note:'Triceps long and medial heads. Lower to the forehead. Paired with preacher curls, 60 sec between.'}),
+    X('pcurl','Preacher curl',3,'8-10',{rest:60,note:'Biceps short head, the inner thickness. Full stretch, no bounce.'}),
+    X('bayes','Bayesian cable curl',3,'10-12',{ss:1,note:'Biceps long head in the stretch. Face away from the cable, arm behind you. Reps per arm. Superset: go straight into rope pushdowns.'}),
+    X('push','Rope pushdown',3,'12-15',{rest:60,note:'Triceps lateral head. Split the rope at the bottom.'}),
+    X('ham','DB hammer curl',2,'10-12',{ss:1,note:'Brachialis. Superset: go straight into cable kickbacks.'}),
+    X('kick','Cable kickback',2,'15',{rest:45,note:'Triceps, hard squeeze at lockout. Reps per arm.'}),
+    X('lat4','Lateral raise',3,'15-20',{rest:45,note:'Side-delt finisher. Drop set on the last set.'}),
+    X('abwheel','Ab wheel rollout',3,'8-12',{bw:1,rest:60,note:'Whole abs plus deep core, which keeps the waist tight. From the knees. Log 0 kg.'}),
+    HIIT]},
+  0:{name:'Rest Day',focus:'Recover, weigh in, prep the week',rest:1,ex:[]}
+};
+
+/* Block 2 swaps, from the 4 Jan deload onward. Same sets and reps, new angle. Main lifts (squat, bench, pull-ups, RDL) stay so you can keep adding weight. */
+var SWAP2 = {
+  ohp:    X('smithohp','Seated Smith machine press',3,'8-10',{heavy:1,note:'Front and side delts with no balance needed, so you can push harder.'}),
+  lat2:   X('leanlat','Lean-away DB lateral raise',3,'12-15',{ss:1,note:'Side delt, stretched position. Hold a post, lean out, one arm. Superset: go straight into the rear delt raise.'}),
+  rear:   X('csrear','Chest-supported rear delt raise',3,'15',{rest:60,note:'Rear delt. Lie face down on an incline bench, arms out wide.'}),
+  latd:   X('mlat','Machine lateral raise',2,'15-20',{rest:45,note:'Side delt. Drop set on the last set. Use DBs if there is no machine.'}),
+  calf2:  X('scalf','Seated calf raise',3,'15',{rest:45,note:'Soleus. Full stretch, 2 sec pause.'}),
+  incbb:  X('incsmith','Incline Smith press',3,'8-10',{rest:75,note:'Upper chest. Bench at 30 degrees. Paired with pull-ups, 75 sec between.'}),
+  flatdb: X('machpress','Machine chest press',3,'10-12',{rest:60,note:'Mid chest, safe to push close to failure. Paired with the cable row.'}),
+  tbar:   X('ccrow','Close-grip seated cable row',3,'10-12',{rest:60,note:'Mid back. Full stretch forward, pull to the stomach.'}),
+  lhfly:  X('incfly','Incline DB fly',3,'12',{ss:1,note:'Upper chest, deep stretch. Superset: go straight into the kneeling pulldown.'}),
+  sapd:   X('kpd','Kneeling single-arm pulldown',3,'12',{rest:60,note:'Lower lats. Pull the elbow down to the hip. Reps per arm.'}),
+  cgbp:   X('tdip','Upright dips',3,'8-10',{bw:1,rest:60,note:'Triceps, heavy. Body upright. Log added kg, or 0. Paired with barbell curls.'}),
+  ezcurl: X('bcurl','Barbell curl',3,'8-10',{rest:60,note:'Biceps, overall size. No swinging.'}),
+  incurl: X('bayes','Bayesian cable curl',3,'10-12',{ss:1,note:'Biceps long head in the stretch. Reps per arm. Superset: go straight into the overhead DB extension.'}),
+  ohtri:  X('ohdb','Overhead DB extension',3,'10-12',{rest:60,note:'Triceps long head. One DB in both hands, deep stretch.'}),
+  ropeham:X('xham','Cross-body hammer curl',2,'12',{ss:1,note:'Brachialis. Superset: go straight into V-bar pushdowns.'}),
+  barpd:  X('vpd','V-bar pushdown',2,'12-15',{rest:45,note:'Triceps lateral head.'}),
+  cabcr:  X('deccr','Weighted decline crunch',3,'12-15',{rest:45,note:'Upper abs. Hold a plate on the chest.'}),
+  sdp2:   X('arnold','Arnold press',3,'8-10',{heavy:1,note:'Front and side delts through a longer range.'}),
+  dblat:  X('lat2','Cable lateral raise, one arm',3,'12-15',{ss:1,note:'Side delt. Superset: go straight into the reverse pec deck.'}),
+  crear:  X('rear','Reverse pec deck',3,'15',{rest:60,note:'Rear delt.'}),
+  yraise: X('wupr','Wide-grip cable upright row',2,'12',{rest:45,note:'Side delts and traps. Hands wide, stop at chest height.'}),
+  hack:   X('bsq','Bulgarian split squat',3,'10',{rest:75,note:'Quads and glutes, one leg at a time. Reps per leg.'}),
+  hlr:    X('revcr','Reverse crunch on bench',3,'15',{bw:1,rest:60,note:'Lower abs. Curl the hips off the bench. Log 0 kg.'}),
+  cglpd:  X('pull2','Pull-ups',3,'max',{bw:1,rest:75,note:'Lat width. Log added kg, or 0.'}),
+  sarow:  X('csrow','Chest-supported DB row',3,'10-12',{rest:60,note:'Lat thickness, no lower-back strain.'}),
+  pec:    X('xover','Cable crossover',2,'12-15',{ss:1,note:'Inner chest line. Hands cross at the bottom. Superset: go straight into the high row.'}),
+  wcrow:  X('hrow','Machine high row',3,'10-12',{rest:60,note:'Upper back and lats. Elbows wide.'}),
+  skull:  X('dbskull','Lying DB extension',3,'10',{rest:60,note:'Triceps long head. Paired with single-arm preacher curls.'}),
+  pcurl:  X('spcurl','Single-arm DB preacher curl',3,'10',{rest:60,note:'Biceps short head. Reps per arm.'}),
+  bayes:  X('incurl','Incline DB curl',3,'10-12',{ss:1,note:'Biceps long head, the peak. Superset: go straight into the single-arm pushdown.'}),
+  push:   X('sapush','Single-arm reverse-grip pushdown',3,'12-15',{rest:60,note:'Triceps medial head. Palm up. Reps per arm.'}),
+  ham:    X('revcurl','Reverse-grip EZ curl',2,'12',{ss:1,note:'Brachialis and forearms. Superset: go straight into close-grip push-ups.'}),
+  kick:   X('cgpu','Close-grip push-up',2,'max',{bw:1,rest:45,note:'Triceps burnout. Log 0 kg.'}),
+  abwheel:X('plank','Long-lever plank',3,'30-45 s',{bw:1,rest:45,note:'Deep core. Elbows ahead of the shoulders, squeeze the glutes. Log 0 kg and seconds as reps.'})
+};
+var B1_START = new Date(2026,11,14), DELOAD_START = new Date(2027,0,4), B2_START = new Date(2027,0,11), B2_END = new Date(2027,1,7);
+var PLAN2 = {};
+Object.keys(PLAN).forEach(function(k){
+  var p=PLAN[k];
+  PLAN2[k]={name:p.name,focus:p.focus,rest:p.rest,ex:p.ex.map(function(e){ return SWAP2[e.id]||e; })};
+});
+function planFor(d){
+  var t=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  if(t<B1_START) return PLAN0[t.getDay()];
+  if(t<DELOAD_START) return PLAN[t.getDay()];
+  var p=PLAN2[t.getDay()];
+  if(t<B2_START && !p.rest){
+    return {name:p.name+' (deload)',focus:'Deload week: learn the Block 2 moves light. 2 sets each, stop with 3 to 4 reps left.',ex:p.ex.map(function(e){
+      if(e.type==='check') return e;
+      var c={}; for(var key in e) c[key]=e[key]; c.sets=Math.min(e.sets,2); return c;
+    })};
+  }
+  return p;
+}
 var SUNDAY_TASKS = [
   ['prep','Meal prep: sprout matki, hang curd for chakka, boil eggs, buy soya'],
   ['week','Check your weekly average on the Progress tab'],
@@ -534,9 +650,11 @@ function phaseOf(d){
   var i=dayIdx(d);
   if(i<0) return {name:'Starts 17 Nov',text:'Your 6 week push begins Tuesday.'};
   if(i<14) return {name:'Ramp-up, weeks 1-2',text:'Use 50 to 60% of your old weights. Stop with 3 reps left.'};
-  if(i<28) return {name:'Build, weeks 3-4',text:'Add weight when you hit the top of the rep range. 2 reps left.'};
-  if(i<=45) return {name:'Push, weeks 5-6',text:'Take the last set of each exercise to 1 rep short of failure.'};
-  return {name:'Phase 2',text:'Next checkpoint: 84 to 85 kg by 1 March.'};
+  if(i<27) return {name:'Build, weeks 3-4',text:'Add weight when you hit the top of the rep range. 2 reps left.'};
+  if(i<48) return {name:'Block 1, new exercises',text:'Week 1 of the new moves: find your weights, 2 reps left. Then take the last set of each exercise to 1 rep short of failure.'};
+  if(i<55) return {name:'Deload, 4-10 Jan',text:'Half the sets, lighter weights, 3 to 4 reps left. Learn the Block 2 moves. Keep the diet and steps.'};
+  if(i<83) return {name:'Block 2, 11 Jan - 7 Feb',text:'New angles. Week 1: 2 reps left. Weeks 2-4: last set to 1 rep short of failure. Add weight at the top of the range.'};
+  return {name:'Block 3',text:'Time for a new rotation. Ask Claude for Block 3. Next checkpoint: 84 to 85 kg by 1 March.'};
 }
 
 /* ---------- header ---------- */
@@ -582,7 +700,7 @@ function cardioCard(L,d){
   return h+'</div></section>';
 }
 function renderToday(){
-  var d=fromKey(viewKey), plan=PLAN[d.getDay()], L=store.logs[viewKey]||{ex:{},score:{},tasks:{}};
+  var d=fromKey(viewKey), plan=planFor(d), L=store.logs[viewKey]||{ex:{},score:{},tasks:{}};
   var ph=phaseOf(d), todayKey=keyOf(new Date()), isToday=viewKey===todayKey, sun=d.getDay()===0;
   var pw=prevWeight(viewKey), cw=num(L.weight);
   var h='';
@@ -659,7 +777,7 @@ function exCard(ex,ei,L,ph){
 }
 
 function exById(id){
-  var out=null; Object.keys(PLAN).forEach(function(k){ PLAN[k].ex.forEach(function(e){ if(e.id===id) out=e; }); }); return out;
+  var out=null; [PLAN,PLAN2,PLAN0].forEach(function(P){ Object.keys(P).forEach(function(k){ P[k].ex.forEach(function(e){ if(!out&&e.id===id) out=e; }); }); }); return out;
 }
 function updateSummary(){
   var ss=sessionStats(viewKey);
@@ -731,13 +849,13 @@ function renderProgress(){
 
   /* PRs */
   var prs=[]; var seen={};
-  Object.keys(PLAN).forEach(function(dk){ PLAN[dk].ex.forEach(function(e){
+  [PLAN,PLAN2,PLAN0].forEach(function(P){ Object.keys(P).forEach(function(dk){ P[dk].ex.forEach(function(e){
     if(e.type==='check'||seen[e.id]) return; seen[e.id]=1;
     var best=null;
     Object.keys(store.logs).forEach(function(k){ var arr=store.logs[k].ex&&store.logs[k].ex[e.id]; if(!arr) return;
       arr.forEach(function(s){ if(s&&s.d){ var w=num(s.w),r=num(s.r); if(w>0&&r>0){ var v=est1rm(w,r); if(!best||v>best.v) best={v:v,w:w,r:r,k:k}; } } }); });
     if(best) prs.push({name:e.name,best:best});
-  });});
+  });}); });
   prs.sort(function(a,b){return b.best.v-a.best.v});
   h+='<section class="panel"><h3>Personal records</h3>';
   if(prs.length){ prs.slice(0,8).forEach(function(p){ h+='<div class="pr"><span>'+esc(p.name)+' <span class="sub">'+esc(fmtShort(fromKey(p.best.k)))+'</span></span><b>'+p.best.w+' x '+p.best.r+'</b></div>'; }); }
@@ -782,14 +900,26 @@ function dataPanel(){
   return h;
 }
 function renderProgram(){
-  var h='<h2>The split</h2><p class="sub" style="margin:4px 0 12px">Two muscles a day, each trained twice a week, built for 60 minutes. The target is a lean V-taper and your gaps are shoulder width and the waist, so shoulders go first on their days, side delts get hit 5 days a week, lats twice, and upper chest leads chest day. Chest is never on Monday: that is when the whole gym benches and the squat rack sits free. Most lifts are 3 sets; lateral raises on Monday and Thursday and all pull-ups are 4. Keep sessions under 75 minutes.</p>';
+  var now=new Date(), inB2=now>=DELOAD_START;
+  var P=inB2?PLAN2:PLAN;
+  var h='<h2>The split</h2><p class="sub" style="margin:4px 0 12px">Built for your body. Your chest and arms already carry muscle; the fat sits low on the belly and the sides, and the shoulders look narrow next to the waist. So the plan builds width (side delts 4 days a week, lats twice), lifts the chest line with upper-chest work, pulls the shoulders back with rear-delt and upper-back work, and trains every head of the arm. Legs are kept strong but not chased. About 22 working sets a day, 60 minutes, using supersets.</p>';
+  h+='<section class="panel"><h3>Weekly hard sets</h3>'
+    +[['Back (width + thickness)','20'],['Chest (9 upper)','19'],['Side delts','16'],['Biceps','16 + pulls'],['Triceps','16 + presses'],['Rear delts','8 + rows'],['Hamstrings','9'],['Quads','9'],['Abs','9']].map(function(r){return '<div class="pr"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>';}).join('')
+    +'</section>';
+  h+='<h3 style="margin:16px 0 6px">'+(inB2?'Block 2: 11 Jan to 7 Feb':'Block 1: 14 Dec to 3 Jan')+'</h3>';
   [1,2,3,4,5,6,0].forEach(function(k){
-    var p=PLAN[k];
+    var p=P[k];
     h+='<details><summary><div>'+WDS[k]+' &middot; '+esc(p.name)+'<br><span>'+esc(p.focus)+'</span></div></summary>';
     if(p.rest){ h+='<ul><li>Easy walk, 60 min</li>'+SUNDAY_TASKS.map(function(t){return '<li>'+esc(t[1])+'</li>'}).join('')+'<li>Waist measurement at the navel</li></ul>'; }
     else h+='<ul><li>Warm-up, 10 min</li>'+p.ex.map(function(e){ return '<li>'+esc(e.name)+' <span class="sub">'+(e.type==='check'?'finisher':e.sets+' x '+e.reps+(e.ss?', superset with next':''))+'</span></li>'; }).join('')+'<li>Cool-down, 5 min</li><li>Evening incline walk, 30 to 35 min</li></ul>';
     h+='</details>';
   });
+  if(!inB2){
+    h+='<section class="panel" style="margin-top:14px"><h3>Coming next: Block 2 swaps</h3><p class="sub" style="margin:0 0 8px">Deload week 4 to 10 Jan uses these moves at 2 sets each, light. Block 2 runs 11 Jan to 7 Feb. The app switches by itself. Squat, bench, pull-ups and RDL stay so you keep adding weight.</p>';
+    var seen2={};
+    [1,2,3,4,5,6].forEach(function(k){ PLAN[k].ex.forEach(function(e){ var s=SWAP2[e.id]; if(s&&!seen2[e.id]){ seen2[e.id]=1; h+='<div class="pr"><span>'+esc(e.name)+'</span><b style="font-size:15px;text-align:right">'+esc(s.name)+'</b></div>'; } }); });
+    h+='</section>';
+  }
   h+='<section class="panel" style="margin-top:14px"><h3>Rules of the iron</h3><ol class="rules">'
     +'<li>Warm up 10 minutes: incline walk, band pull-aparts, hip openers, then 2 or 3 lighter sets before the first lift.</li>'
     +'<li>Hit the top of the rep range on every set, then add 2.5 kg (upper) or 5 kg (lower).</li>'
@@ -842,7 +972,7 @@ var DONE_LINES=['That is a man who shows up.','Bank it. Eat. Sleep. Repeat.','Ev
 function showFinish(){
   var L=ensure(viewKey); var ss=sessionStats(viewKey); var d=fromKey(viewKey);
   var m=document.getElementById('modal');
-  m.innerHTML='<div class="box"><div class="sub" style="color:#D9A21B;font-family:var(--display);font-weight:800;letter-spacing:.2em;text-transform:uppercase">'+esc(PLAN[d.getDay()].name)+'</div><h2>Crushed.</h2><p>'+esc(DONE_LINES[(d.getDate())%DONE_LINES.length])+'</p>'
+  m.innerHTML='<div class="box"><div class="sub" style="color:#D9A21B;font-family:var(--display);font-weight:800;letter-spacing:.2em;text-transform:uppercase">'+esc(planFor(d).name)+'</div><h2>Crushed.</h2><p>'+esc(DONE_LINES[(d.getDate())%DONE_LINES.length])+'</p>'
    +'<div class="stats"><div><b>'+ss.sets+'</b><small>Sets done</small></div><div><b>'+Math.round(ss.vol).toLocaleString('en-IN')+'</b><small>Kg lifted</small></div></div>'
    +'<button class="btn" type="button" data-act="closemodal">Back to the plan</button></div>';
   m.classList.add('show');

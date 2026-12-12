@@ -1,5 +1,5 @@
 /* Iron Protocol offline cache. Your training data is not stored here: it lives in the browser's local storage. */
-var CACHE = 'iron-protocol-v1';
+var CACHE = 'iron-protocol-v2';
 var CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
